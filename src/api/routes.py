@@ -36,7 +36,7 @@ def register():
 def login():
     body = request.json
     query = select(User).where(User.email == body["email"])
-    user = db.session.execute(query).scalar_one()
+    user = db.session.execute(query).scalar_one_or_none()
     if user is None:
         return jsonify({"success": False, "data": "user not found"}), 404
     print('-------------------',user)
